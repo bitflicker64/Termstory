@@ -14,3 +14,8 @@ def test_quotes_balanced_counts_each_quote_type():
 
 def test_quotes_balanced_empty_string():
     assert parser._quotes_balanced("") is True
+
+
+def test_strip_trailing_continuation_odd_and_even_runs():
+    assert parser._strip_trailing_continuation("docker ps" + "\\") == "docker ps"
+    assert parser._strip_trailing_continuation("docker ps" + "\\" * 2) == "docker ps" + "\\" * 2
