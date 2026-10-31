@@ -23,3 +23,7 @@ def test_strip_trailing_continuation_odd_and_even_runs():
 
 def test_strip_trailing_continuation_keeps_drive_path():
     assert parser._strip_trailing_continuation("ls C:" + "\\") == "ls C:" + "\\"
+
+
+def test_clean_command_joins_continued_lines():
+    assert parser.clean_command("docker run \\\n  -it \\\n  alpine") == "docker run -it alpine"
