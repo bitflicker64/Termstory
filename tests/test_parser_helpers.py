@@ -27,3 +27,7 @@ def test_strip_trailing_continuation_keeps_drive_path():
 
 def test_clean_command_joins_continued_lines():
     assert parser.clean_command("docker run \\\n  -it \\\n  alpine") == "docker run -it alpine"
+
+
+def test_clean_command_whitespace_only_is_none():
+    assert parser.clean_command("  \t\n ") is None
