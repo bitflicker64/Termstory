@@ -31,3 +31,8 @@ def test_clean_command_joins_continued_lines():
 
 def test_clean_command_whitespace_only_is_none():
     assert parser.clean_command("  \t\n ") is None
+
+
+def test_clean_command_drops_multiplexer_hooks():
+    assert parser.clean_command("zellij setup --check") is None
+    assert parser.clean_command("tmux set-environment FOO bar") is None
