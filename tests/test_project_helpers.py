@@ -5,3 +5,7 @@ from termstory.models import Project
 
 def test_extract_cd_path_skips_flags():
     assert project.extract_cd_path("cd -P /srv/app") == "/srv/app"
+
+
+def test_extract_cd_path_previous_directory():
+    assert project.extract_cd_path("cd -") == "-"
