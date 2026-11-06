@@ -1,0 +1,7 @@
+"""Unit tests for the path and command helpers in termstory.project."""
+from termstory import project
+from termstory.models import Project
+
+
+def test_extract_cd_path_skips_flags():
+    assert project.extract_cd_path("cd -P /srv/app") == "/srv/app"
