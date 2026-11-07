@@ -9,3 +9,7 @@ def test_extract_cd_path_skips_flags():
 
 def test_extract_cd_path_previous_directory():
     assert project.extract_cd_path("cd -") == "-"
+
+
+def test_extract_cd_path_unclosed_quote_falls_back():
+    assert project.extract_cd_path("cd 'broken") == "'broken"
