@@ -13,3 +13,7 @@ def test_extract_cd_path_previous_directory():
 
 def test_extract_cd_path_unclosed_quote_falls_back():
     assert project.extract_cd_path("cd 'broken") == "'broken"
+
+
+def test_humanize_project_name_only_prefixes():
+    assert project.humanize_project_name("/work/my-project") == "My-project"
