@@ -21,3 +21,9 @@ def test_humanize_project_name_only_prefixes():
 
 def test_humanize_project_name_expands_abbreviations():
     assert project.humanize_project_name("/work/k8s_db-cli/") == "Kubernetes Database CLI"
+
+
+def test_disambiguate_leaves_unique_names_alone():
+    p = Project(id=1, name="Api", path="/srv/api", first_seen=0, last_seen=0,
+                session_count=0, total_time=0)
+    assert project.disambiguate_project_names([p]) == {1: "Api"}
