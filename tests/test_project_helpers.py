@@ -33,3 +33,8 @@ def test_disambiguate_skips_projects_without_id():
     p = Project(id=None, name="Api", path="/srv/api", first_seen=0, last_seen=0,
                 session_count=0, total_time=0)
     assert project.disambiguate_project_names([p]) == {}
+
+
+def test_project_indicative_build_commands():
+    assert project._is_project_indicative_command("cargo build") is True
+    assert project._is_project_indicative_command("  git commit -m x") is True
