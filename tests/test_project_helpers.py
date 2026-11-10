@@ -38,3 +38,8 @@ def test_disambiguate_skips_projects_without_id():
 def test_project_indicative_build_commands():
     assert project._is_project_indicative_command("cargo build") is True
     assert project._is_project_indicative_command("  git commit -m x") is True
+
+
+def test_project_indicative_ignores_read_only_commands():
+    assert project._is_project_indicative_command("git status") is False
+    assert project._is_project_indicative_command("ls -la") is False
