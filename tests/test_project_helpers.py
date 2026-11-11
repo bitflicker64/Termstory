@@ -43,3 +43,7 @@ def test_project_indicative_build_commands():
 def test_project_indicative_ignores_read_only_commands():
     assert project._is_project_indicative_command("git status") is False
     assert project._is_project_indicative_command("ls -la") is False
+
+
+def test_extract_file_args_skips_flags_and_plain_words():
+    assert project._extract_file_args("vim -n src/app.py notes") == ["src/app.py"]
