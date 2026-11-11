@@ -47,3 +47,8 @@ def test_project_indicative_ignores_read_only_commands():
 
 def test_extract_file_args_skips_flags_and_plain_words():
     assert project._extract_file_args("vim -n src/app.py notes") == ["src/app.py"]
+
+
+def test_extract_file_args_skips_urls_and_assignments():
+    cmd = "curl https://example.com/a.txt OUT=b.txt $HOME/c.txt"
+    assert project._extract_file_args(cmd) == []
