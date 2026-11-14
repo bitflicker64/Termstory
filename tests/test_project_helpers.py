@@ -52,3 +52,7 @@ def test_extract_file_args_skips_flags_and_plain_words():
 def test_extract_file_args_skips_urls_and_assignments():
     cmd = "curl https://example.com/a.txt OUT=b.txt $HOME/c.txt"
     assert project._extract_file_args(cmd) == []
+
+
+def test_split_chained_commands_respects_quotes():
+    assert project.split_chained_commands("echo 'a && b' ; ls") == ["echo 'a && b'", "ls"]
