@@ -56,3 +56,7 @@ def test_extract_file_args_skips_urls_and_assignments():
 
 def test_split_chained_commands_respects_quotes():
     assert project.split_chained_commands("echo 'a && b' ; ls") == ["echo 'a && b'", "ls"]
+
+
+def test_split_chained_commands_keeps_single_pipe():
+    assert project.split_chained_commands("cat a | wc -l || true") == ["cat a | wc -l", "true"]
