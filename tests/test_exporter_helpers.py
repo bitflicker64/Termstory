@@ -7,3 +7,8 @@ from termstory import exporter
 def test_parse_relative_offset_days_and_weeks():
     assert exporter._parse_relative_offset("7d") == timedelta(days=7)
     assert exporter._parse_relative_offset(" 2W ") == timedelta(days=14)
+
+
+def test_parse_relative_offset_rejects_other_units():
+    assert exporter._parse_relative_offset("3h") is None
+    assert exporter._parse_relative_offset("-1d") is None
