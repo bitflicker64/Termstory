@@ -1,0 +1,9 @@
+"""Unit tests for the Markdown and offset helpers in termstory.exporter."""
+from datetime import timedelta
+
+from termstory import exporter
+
+
+def test_parse_relative_offset_days_and_weeks():
+    assert exporter._parse_relative_offset("7d") == timedelta(days=7)
+    assert exporter._parse_relative_offset(" 2W ") == timedelta(days=14)
