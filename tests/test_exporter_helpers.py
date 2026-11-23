@@ -12,3 +12,7 @@ def test_parse_relative_offset_days_and_weeks():
 def test_parse_relative_offset_rejects_other_units():
     assert exporter._parse_relative_offset("3h") is None
     assert exporter._parse_relative_offset("-1d") is None
+
+
+def test_escape_md_table_cell_escapes_pipes():
+    assert exporter._escape_md_table_cell("a|b") == "a\\|b"
