@@ -16,3 +16,8 @@ def test_parse_relative_offset_rejects_other_units():
 
 def test_escape_md_table_cell_escapes_pipes():
     assert exporter._escape_md_table_cell("a|b") == "a\\|b"
+
+
+def test_escape_md_table_cell_newlines_and_none():
+    assert exporter._escape_md_table_cell("a\r\nb\nc") == "a b c"
+    assert exporter._escape_md_table_cell(None) == ""
