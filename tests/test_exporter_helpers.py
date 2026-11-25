@@ -21,3 +21,7 @@ def test_escape_md_table_cell_escapes_pipes():
 def test_escape_md_table_cell_newlines_and_none():
     assert exporter._escape_md_table_cell("a\r\nb\nc") == "a b c"
     assert exporter._escape_md_table_cell(None) == ""
+
+
+def test_escape_md_text_escapes_punctuation():
+    assert exporter._escape_md_text("# a_b") == "\\# a\\_b"
