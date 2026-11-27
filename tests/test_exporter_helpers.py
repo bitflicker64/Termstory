@@ -29,3 +29,9 @@ def test_escape_md_text_escapes_punctuation():
 
 def test_md_code_fence_default_length():
     assert exporter._md_code_fence("ls", lang="bash") == "```bash\nls\n```"
+
+
+def test_md_code_fence_grows_past_inner_backticks():
+    fenced = exporter._md_code_fence("a ``` b")
+    assert fenced.startswith("````text\n")
+    assert fenced.endswith("\n````")
