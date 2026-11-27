@@ -25,3 +25,7 @@ def test_escape_md_table_cell_newlines_and_none():
 
 def test_escape_md_text_escapes_punctuation():
     assert exporter._escape_md_text("# a_b") == "\\# a\\_b"
+
+
+def test_md_code_fence_default_length():
+    assert exporter._md_code_fence("ls", lang="bash") == "```bash\nls\n```"
