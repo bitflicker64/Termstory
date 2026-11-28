@@ -10,3 +10,9 @@ def test_display_len_counts_wide_characters_twice():
 
 def test_display_len_ignores_ansi_codes():
     assert formatter.display_len("\x1b[31mred\x1b[0m") == 3
+
+
+def test_classify_command_groups_related_tools():
+    assert formatter.classify_command("gh pr list") == "git"
+    assert formatter.classify_command("pnpm install") == "npm"
+    assert formatter.classify_command("NANO file") == "vim"
