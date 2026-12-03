@@ -16,3 +16,8 @@ def test_classify_command_groups_related_tools():
     assert formatter.classify_command("gh pr list") == "git"
     assert formatter.classify_command("pnpm install") == "npm"
     assert formatter.classify_command("NANO file") == "vim"
+
+
+def test_classify_command_unknown_and_empty():
+    assert formatter.classify_command("terraform plan") == "terraform"
+    assert formatter.classify_command("   ") == "other"
