@@ -25,3 +25,10 @@ def test_classify_command_unknown_and_empty():
 
 def test_format_time_without_timestamp():
     assert formatter.format_time(None) == "In progress"
+
+
+def test_extract_files_counts_editor_targets():
+    cmds = [Command(timestamp=1, command="vim src/a.py"),
+            Command(timestamp=2, command="code -r a.py"),
+            Command(timestamp=3, command="cat b.py")]
+    assert formatter.extract_files_from_commands(cmds) == {"a.py": 2}
