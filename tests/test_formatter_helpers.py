@@ -21,3 +21,7 @@ def test_classify_command_groups_related_tools():
 def test_classify_command_unknown_and_empty():
     assert formatter.classify_command("terraform plan") == "terraform"
     assert formatter.classify_command("   ") == "other"
+
+
+def test_format_time_without_timestamp():
+    assert formatter.format_time(None) == "In progress"
