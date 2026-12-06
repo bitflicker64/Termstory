@@ -32,3 +32,7 @@ def test_extract_files_counts_editor_targets():
             Command(timestamp=2, command="code -r a.py"),
             Command(timestamp=3, command="cat b.py")]
     assert formatter.extract_files_from_commands(cmds) == {"a.py": 2}
+
+
+def test_extract_files_skips_current_directory():
+    assert formatter.extract_files_from_commands([Command(timestamp=1, command="code .")]) == {}
