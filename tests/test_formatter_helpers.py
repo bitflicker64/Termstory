@@ -36,3 +36,9 @@ def test_extract_files_counts_editor_targets():
 
 def test_extract_files_skips_current_directory():
     assert formatter.extract_files_from_commands([Command(timestamp=1, command="code .")]) == {}
+
+
+def test_make_visual_bar_clamps_to_width():
+    bar = formatter.make_visual_bar(50, 10, width=4)
+    assert bar.count("█") == 4
+    assert "░" not in bar
