@@ -42,3 +42,8 @@ def test_make_visual_bar_clamps_to_width():
     bar = formatter.make_visual_bar(50, 10, width=4)
     assert bar.count("█") == 4
     assert "░" not in bar
+
+
+def test_highlight_query_marks_every_match():
+    text = formatter.highlight_query("Git and git", "GIT")
+    assert [(s.start, s.end) for s in text.spans] == [(0, 3), (8, 11)]
