@@ -47,3 +47,7 @@ def test_make_visual_bar_clamps_to_width():
 def test_highlight_query_marks_every_match():
     text = formatter.highlight_query("Git and git", "GIT")
     assert [(s.start, s.end) for s in text.spans] == [(0, 3), (8, 11)]
+
+
+def test_split_command_chain_operators():
+    assert formatter.split_command_chain("a && b || c; d") == ["a", "b", "c", "d"]
