@@ -15,3 +15,10 @@ def test_session_project_ids_are_distinct():
 
 def test_session_duration_readable():
     assert _session(0, duration=8100).duration_readable == "2h 15m"
+
+
+def test_session_date_str_is_cached():
+    s = _session(1_700_000_000)
+    first = s.date_str
+    s.start_time = 0
+    assert s.date_str == first
