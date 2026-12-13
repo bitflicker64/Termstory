@@ -16,3 +16,7 @@ def test_time_distribution_sorted_by_duration():
                 session_count=0, total_time=0)
     result = insights.calculate_time_distribution([_session(0, 25), _session(0, 75, 1)], [p])
     assert result == [("Api", 75.0, 75), ("General / No Project", 25.0, 25)]
+
+
+def test_time_distribution_empty_when_no_time():
+    assert insights.calculate_time_distribution([_session(0)], []) == []
