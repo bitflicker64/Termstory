@@ -20,3 +20,9 @@ def test_time_distribution_sorted_by_duration():
 
 def test_time_distribution_empty_when_no_time():
     assert insights.calculate_time_distribution([_session(0)], []) == []
+
+
+def test_time_of_day_uses_session_midpoint():
+    start = int(datetime(2026, 1, 5, 11, 30).timestamp())
+    result = insights.calculate_time_of_day_distribution([_session(start, 7200)])
+    assert result == {"morning": 0, "afternoon": 7200, "evening": 0}
