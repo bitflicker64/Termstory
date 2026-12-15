@@ -26,3 +26,10 @@ def test_time_of_day_uses_session_midpoint():
     start = int(datetime(2026, 1, 5, 11, 30).timestamp())
     result = insights.calculate_time_of_day_distribution([_session(start, 7200)])
     assert result == {"morning": 0, "afternoon": 7200, "evening": 0}
+
+
+def test_day_distribution_groups_by_weekday():
+    monday = int(datetime(2026, 1, 5, 12, 0).timestamp())
+    result = insights.calculate_day_distribution([_session(monday, 60), _session(monday, 30)])
+    assert result["Monday"] == 90
+    assert sum(result.values()) == 90
