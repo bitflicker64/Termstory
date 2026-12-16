@@ -11,3 +11,8 @@ def test_project_display_name_maps_missing_to_other():
 def test_iso_from_ts_invalid_values():
     assert stats._iso_from_ts(None) is None
     assert stats._iso_from_ts(10 ** 20) is None
+
+
+def test_make_bar_scales_and_handles_zero_max():
+    assert timeline._make_bar(5, 10, width=4) == "██  "
+    assert timeline._make_bar(0, 0, width=4) == "    "
