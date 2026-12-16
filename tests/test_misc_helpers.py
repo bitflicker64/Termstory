@@ -6,3 +6,8 @@ def test_project_display_name_maps_missing_to_other():
     assert stats._project_display_name("") == "Other"
     assert stats._project_display_name("General / No Project") == "Other"
     assert stats._project_display_name("Api") == "Api"
+
+
+def test_iso_from_ts_invalid_values():
+    assert stats._iso_from_ts(None) is None
+    assert stats._iso_from_ts(10 ** 20) is None
