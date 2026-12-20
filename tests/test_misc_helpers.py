@@ -16,3 +16,10 @@ def test_iso_from_ts_invalid_values():
 def test_make_bar_scales_and_handles_zero_max():
     assert timeline._make_bar(5, 10, width=4) == "██  "
     assert timeline._make_bar(0, 0, width=4) == "    "
+
+
+def test_hour_bucket_boundaries():
+    assert predict._hour_bucket(0) == "night"
+    assert predict._hour_bucket(6) == "early-morning"
+    assert predict._hour_bucket(23) == "late-night"
+    assert predict._hour_bucket(24) == "unknown"
