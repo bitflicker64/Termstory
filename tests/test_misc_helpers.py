@@ -23,3 +23,8 @@ def test_hour_bucket_boundaries():
     assert predict._hour_bucket(6) == "early-morning"
     assert predict._hour_bucket(23) == "late-night"
     assert predict._hour_bucket(24) == "unknown"
+
+
+def test_clean_commit_message_keeps_hyphenated_identifiers():
+    assert git_integration.clean_commit_message("fix: UTF-8 decoding (#12)") == "UTF-8 decoding"
+    assert git_integration.clean_commit_message("SHA-1 support") == "SHA-1 support"
